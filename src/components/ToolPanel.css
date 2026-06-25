@@ -1,0 +1,178 @@
+/* ===== 工具面板 ===== */
+
+/* ---- 工具列表 ---- */
+.tool-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-card {
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.15);
+  transition: border-color 0.15s;
+}
+
+.tool-card:hover {
+  border-color: var(--color-border);
+}
+
+.tool-card__btn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font-family: var(--pixel-font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tool-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tool-card__name {
+  font-size: 9px;
+  color: var(--color-accent);
+}
+
+.tool-card__opened-mark {
+  color: var(--color-exp);
+  margin-right: 4px;
+}
+
+.tool-card__badge {
+  font-size: 7px;
+  padding: 2px 6px;
+  border: 1px solid;
+}
+
+.tool-card__badge--free {
+  color: var(--color-exp);
+  border-color: var(--color-exp);
+}
+
+.tool-card__badge--paid {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.tool-card__desc {
+  font-size: 7px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+}
+
+.tool-card__type {
+  font-size: 6px;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* ---- 工具详情 ---- */
+
+.tool-back-btn {
+  align-self: flex-start;
+  font-size: 8px;
+  padding: 6px 10px;
+}
+
+.tool-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tool-detail__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.tool-detail__label {
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.tool-detail__value {
+  font-size: 8px;
+}
+
+.tool-detail__value--free {
+  color: var(--color-exp);
+}
+
+.tool-detail__value--paid {
+  color: var(--color-gold);
+}
+
+.tool-detail__desc {
+  font-size: 8px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 8px 0;
+}
+
+/* ---- 免费工具操作 ---- */
+
+.tool-detail__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 2px solid var(--color-border);
+}
+
+.tool-use-btn {
+  font-size: 9px;
+  width: 100%;
+}
+
+.tool-use-btn--done {
+  background: rgba(64, 192, 112, 0.15);
+  border-color: rgba(64, 192, 112, 0.4);
+  cursor: default;
+}
+
+.tool-exp-hint {
+  font-size: 7px;
+  color: var(--color-exp);
+}
+
+/* ---- 付费工具锁定 ---- */
+
+.tool-detail__locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 12px;
+  margin-top: 8px;
+  border: 2px dashed rgba(240, 160, 64, 0.2);
+  background: rgba(240, 160, 64, 0.05);
+}
+
+.tool-locked-icon {
+  font-size: 24px;
+}
+
+.tool-locked-text {
+  font-size: 9px;
+  color: var(--color-gold);
+}
+
+.tool-locked-hint {
+  font-size: 7px;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+  line-height: 1.6;
+}

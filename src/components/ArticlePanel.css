@@ -1,0 +1,108 @@
+/* ===== 文章面板 ===== */
+
+/* ---- 文章列表 ---- */
+.article-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.article-card {
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.15);
+  transition: border-color 0.15s;
+}
+
+.article-card:hover {
+  border-color: var(--color-border);
+}
+
+.article-card__btn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font-family: var(--pixel-font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.article-card__title {
+  font-size: 9px;
+  color: var(--color-accent);
+  line-height: 1.5;
+}
+
+.article-card__read-mark {
+  color: var(--color-exp);
+  margin-right: 4px;
+}
+
+.article-card__excerpt {
+  font-size: 7px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+}
+
+.article-card__meta {
+  font-size: 6px;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* ---- 文章详情 ---- */
+
+.article-back-btn {
+  align-self: flex-start;
+  font-size: 8px;
+  padding: 6px 10px;
+}
+
+.article-meta {
+  font-size: 7px;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+}
+
+.article-body {
+  font-size: 8px;
+  line-height: 1.8;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.article-paragraph {
+  margin-bottom: 10px;
+}
+
+/* ---- 文章底部操作 ---- */
+
+.article-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 2px solid var(--color-border);
+}
+
+.article-exp-hint {
+  font-size: 7px;
+  color: var(--color-exp);
+}
+
+.article-like-btn {
+  font-size: 9px;
+  width: 100%;
+}
+
+.article-like-btn--done {
+  background: rgba(240, 64, 64, 0.15);
+  border-color: rgba(240, 64, 64, 0.4);
+  cursor: default;
+}
