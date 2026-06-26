@@ -43,6 +43,7 @@ export default function InfoPanel({
             key={triggeredObject.id}
             openedToolIds={openedToolIds}
             onOpenTool={onOpenTool}
+            player={player}
           />
         );
 
@@ -63,7 +64,9 @@ export default function InfoPanel({
               <div className="stat-row">
                 <span className="stat-label">经验</span>
                 <span className="stat-value">
-                  {player.exp} / {player.expToNext}
+                  {!isFinite(player.expToNext)
+                    ? 'MAX'
+                    : `${player.exp} / ${player.expToNext}`}
                 </span>
               </div>
               <div className="stat-row">

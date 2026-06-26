@@ -176,3 +176,138 @@
   text-align: center;
   line-height: 1.6;
 }
+
+/* ---- 工具使用结果 ---- */
+
+.tool-result {
+  padding-top: 10px;
+  border-top: 2px solid var(--color-border);
+}
+
+.tool-result__title {
+  font-size: 8px;
+  color: var(--color-accent);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* 角色预览卡片 */
+.preview-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(240, 192, 64, 0.2);
+}
+
+.preview-card__sprite {
+  width: 32px;
+  height: 40px;
+  background: #f0c040;
+  box-shadow:
+    4px 0 0 #f0c040,  8px 0 0 #f0c040, 12px 0 0 #f0c040,
+    4px 8px 0 #e08020, 8px 8px 0 #e08020, 12px 8px 0 #e08020,
+    6px 18px 0 #c06020, 10px 18px 0 #c06020;
+  image-rendering: pixelated;
+}
+
+.preview-card__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.preview-card__name {
+  font-size: 9px;
+  color: var(--color-accent);
+}
+
+.preview-card__level {
+  font-size: 7px;
+  color: var(--color-highlight);
+}
+
+.preview-card__exp {
+  font-size: 7px;
+  color: var(--color-exp);
+}
+
+.preview-card__gold {
+  font-size: 7px;
+  color: var(--color-gold);
+}
+
+/* 字数统计结果 */
+.wordcount-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(64, 192, 112, 0.2);
+}
+
+.wordcount-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.wordcount-label {
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.wordcount-value {
+  font-size: 8px;
+  color: var(--color-text);
+}
+
+/* ---- 移动端：防止长工具名/徽章撑宽面板 ---- */
+@media (max-width: 960px) {
+  .tool-list,
+  .tool-card,
+  .tool-card__btn,
+  .tool-detail,
+  .tool-detail__action,
+  .tool-use-btn {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tool-card__header {
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .tool-card__name,
+  .tool-card__desc,
+  .tool-card__type,
+  .tool-detail__desc,
+  .tool-locked-hint {
+    overflow-wrap: anywhere;
+  }
+
+  .tool-card__badge {
+    flex-shrink: 0;
+  }
+
+  .tool-result,
+  .preview-card,
+  .preview-card__stats,
+  .wordcount-stats,
+  .wordcount-row {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .preview-card__name,
+  .preview-card__exp,
+  .wordcount-label,
+  .wordcount-value {
+    overflow-wrap: anywhere;
+  }
+}

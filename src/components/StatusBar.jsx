@@ -6,7 +6,10 @@ import './StatusBar.css';
  */
 export default function StatusBar({ player }) {
   const { name, level, exp, expToNext, gold } = player;
-  const expPercent = Math.min(100, Math.round((exp / expToNext) * 100));
+  const isMaxLevel = !isFinite(expToNext);
+  const expPercent = isMaxLevel
+    ? 100
+    : Math.min(100, Math.round((exp / expToNext) * 100));
 
   return (
     <header className="status-bar pixel-border">
@@ -24,7 +27,7 @@ export default function StatusBar({ player }) {
           />
         </div>
         <span className="status-bar__exp-text">
-          {exp} / {expToNext}
+          {isMaxLevel ? 'MAX' : `${exp} / ${expToNext}`}
         </span>
       </div>
 

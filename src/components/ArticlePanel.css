@@ -106,3 +106,24 @@
   border-color: rgba(240, 64, 64, 0.4);
   cursor: default;
 }
+
+/* ---- 移动端：防止长标题/按钮撑宽面板 ---- */
+@media (max-width: 960px) {
+  .article-list,
+  .article-card,
+  .article-card__btn,
+  .article-actions,
+  .article-like-btn {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .article-card__title,
+  .article-card__excerpt,
+  .article-card__meta,
+  .article-meta,
+  .article-paragraph,
+  .article-exp-hint {
+    overflow-wrap: anywhere;
+  }
+}

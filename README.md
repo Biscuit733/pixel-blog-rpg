@@ -79,6 +79,7 @@ pixel-blog-rpg/
 │   ├── README_交接入口.md           #   新线程交接入口
 │   ├── 像素博客RPG项目计划书.md      #   项目定位、MVP 范围、技术选型
 │   ├── Trae-DSV4第一批任务卡.md     #   5 张开发任务卡
+│   ├── Trae-DSV4第二批任务卡.md     #   第二阶段体验修补和展示增强
 │   ├── Trae协作说明.md             #   Codex ↔ Trae-DSV4 协作方式
 │   ├── 新线程交接说明_像素博客RPG.md #   项目策略、MVP 边界
 │   ├── 长期愿景_MMO-Blog赛博拾荒者.md # Gemini 讨论沉淀：长期产品愿景
@@ -212,13 +213,13 @@ LEVEL_THRESHOLDS = [0, 100, 250, 500, 900, 1500]
 
 按 [像素博客RPG项目计划书](docs/像素博客RPG项目计划书.md) 第二阶段规划：
 
-1. **金币系统**：每日登录金币、升级奖励
-2. **评论系统**：评论文章获得经验
-3. **角色 DIY**：发型、衣服、颜色、配饰
-4. **时装商店**：基础商店入口 + 消耗金币
-5. **工具功能实现**：像素预览、字数统计等真实功能
-6. **移动端适配**：添加 `@media` 响应式布局
-7. **代码架构**：考虑 `useReducer` + Context 收口状态管理
+当前第二批任务详见 [Trae-DSV4第二批任务卡](docs/Trae-DSV4第二批任务卡.md)：
+
+1. **满级显示修补**：满级显示 `MAX`，不显示 `Infinity`
+2. **移动端适配**：桌面保持左右布局，小屏改为上下布局
+3. **免费工具真实小功能**：角色预览、文章字数统计
+4. **视觉升级准备**：[视觉升级路线](docs/视觉升级路线.md) — tile map 渐进路线、素材规格、MJ/即梦分工
+5. **第二阶段自查**：检查布局、经验、防重复和存档兼容
 
 长期方向参考 [MMO-Blog / 赛博拾荒者愿景](docs/长期愿景_MMO-Blog赛博拾荒者.md)，但不要直接把实时多人、宠物、登录、隐藏区域和复杂换装塞进当前 MVP。当前阶段只吸收“地图化文章、阅读得经验、分类区域、未来换装预留”这些思想。
 
@@ -233,8 +234,10 @@ LEVEL_THRESHOLDS = [0, 100, 250, 500, 900, 1500]
 | [docs/长期愿景_MMO-Blog赛博拾荒者.md](docs/长期愿景_MMO-Blog赛博拾荒者.md) | Gemini 讨论沉淀：MMO-Blog、赛博拾荒者、异步社交、换装成长等长期方向 |
 | [docs/新线程交接说明_像素博客RPG.md](docs/新线程交接说明_像素博客RPG.md) | 工具分工、MVP 边界、第一批任务卡概要 |
 | [docs/Trae-DSV4第一批任务卡.md](docs/Trae-DSV4第一批任务卡.md) | 5 张详细开发任务卡（已全部完成） |
+| [docs/Trae-DSV4第二批任务卡.md](docs/Trae-DSV4第二批任务卡.md) | 第二阶段任务卡：体验修补、移动端、工具小功能、视觉升级准备 |
 | [docs/Trae协作说明.md](docs/Trae协作说明.md) | Codex ↔ Trae-DSV4 协作方式、省 token 策略 |
 | [docs/AI工具分工表.md](docs/AI工具分工表.md) | Codex / DSV4 / Gemini / MJ 各自职责 |
 | [docs/AI项目总控流程.md](docs/AI项目总控流程.md) | 多 AI 协作的项目流程定义 |
+| [docs/视觉升级路线.md](docs/视觉升级路线.md) | CSS 网格 → tile map 渐进路线、素材规格、MJ/即梦分工 |
 | [docs/Claude_DeepSeek_Token限制提示词.md](docs/Claude_DeepSeek_Token限制提示词.md) | Token 控制规则 |
 | [docs/项目计划书模板.md](docs/项目计划书模板.md) | 通用项目计划书模板 |

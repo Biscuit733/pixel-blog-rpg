@@ -80,3 +80,11 @@ body {
   background: var(--color-border);
   border: 2px solid var(--color-bg);
 }
+
+/* ---- 移动端：允许页面垂直滚动 ---- */
+@media (max-width: 960px) {
+  html, body, #root {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}

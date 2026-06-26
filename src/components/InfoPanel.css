@@ -97,3 +97,28 @@
   padding: 24px 12px;
   border: 2px dashed rgba(255, 255, 255, 0.1);
 }
+
+/* ---- 移动端 ---- */
+@media (max-width: 960px) {
+  .info-panel {
+    width: calc(100% - 16px);
+    min-width: 0;
+    max-width: calc(100% - 16px);
+    max-height: 55vh;
+    margin: 0 8px 8px 8px;
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  .panel-content,
+  .panel-stats,
+  .stat-row {
+    min-width: 0;
+  }
+
+  .panel-title,
+  .stat-value,
+  .avatar-label {
+    overflow-wrap: anywhere;
+  }
+}

@@ -12,3 +12,20 @@
   flex: 1;
   min-height: 0;
 }
+
+/* ---- 移动端：上下栈式布局 ---- */
+@media (max-width: 960px) {
+  .app {
+    height: auto;
+    min-height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .app__main {
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+}

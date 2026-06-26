@@ -12,15 +12,16 @@
 1. `docs/新线程交接说明_像素博客RPG.md`
 2. `docs/像素博客RPG项目计划书.md`
 3. `docs/Trae-DSV4第一批任务卡.md`
-4. `docs/Trae协作说明.md`
+4. `docs/Trae-DSV4第二批任务卡.md`
+5. `docs/Trae协作说明.md`
 
 ## 补充规则
 
-5. `docs/AI工具分工表.md`
-6. `docs/Claude_DeepSeek_Token限制提示词.md`
-7. `docs/AI项目总控流程.md`
-8. `docs/项目计划书模板.md`
-9. `docs/长期愿景_MMO-Blog赛博拾荒者.md`
+6. `docs/AI工具分工表.md`
+7. `docs/Claude_DeepSeek_Token限制提示词.md`
+8. `docs/AI项目总控流程.md`
+9. `docs/项目计划书模板.md`
+10. `docs/长期愿景_MMO-Blog赛博拾荒者.md`
 
 ## 新线程开场提示词
 

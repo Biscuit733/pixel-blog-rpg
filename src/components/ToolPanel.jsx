@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import TOOLS from '../data/toolData';
+import ARTICLES from '../data/articleData';
 import './ToolPanel.css';
 
 /**
@@ -7,10 +8,12 @@ import './ToolPanel.css';
  * - list 视图：展示 4 个工具卡片
  * - detail 视图：工具详情 + 使用按钮（免费）/ 即将开放（付费）
  * - 首次打开免费工具 +10 EXP，不可重复
+ * - 免费工具使用后展示真实模拟结果
  */
-export default function ToolPanel({ openedToolIds, onOpenTool }) {
+export default function ToolPanel({ openedToolIds, onOpenTool, player }) {
   const [view, setView] = useState('list'); // 'list' | 'detail'
   const [selectedId, setSelectedId] = useState(null);
+  const [toolResult, setToolResult] = useState(null); // 工具使用后的结果数据
 
   const selectedTool = TOOLS.find((t) => t.id === selectedId);
   const isOpened = (id) => openedToolIds.includes(id);
@@ -19,6 +22,7 @@ export default function ToolPanel({ openedToolIds, onOpenTool }) {
   const handleSelect = (tool) => {
     setSelectedId(tool.id);
     setView('detail');
+    setToolResult(null); // 重置，防止跨工具残留旧结果
   };
 
   /** 返回列表 */
@@ -27,11 +31,42 @@ export default function ToolPanel({ openedToolIds, onOpenTool }) {
     setSelectedId(null);
   };
 
-  /** 使用免费工具 */
+  /** 计算文章字数统计结果 */
+  const computeWordCountResult = () => {
+    const count = ARTICLES.length;
+    const totalChars = ARTICLES.reduce(
+      (sum, a) => sum + a.content.length,
+      0
+    );
+    const readingTimeMin = Math.max(1, Math.round(totalChars / 400));
+    return { articleCount: count, totalChars, readingTimeMin };
+  };
+
+  /** 计算角色预览结果（直接取 player） */
+  const computePreviewResult = () => ({
+    name: player.name,
+    level: player.level,
+    exp: player.exp,
+    expToNext: player.expToNext,
+    gold: player.gold,
+  });
+
+  /** 使用免费工具：生成模拟结果；首次使用额外 +10 EXP */
   const handleUse = () => {
     if (!selectedTool || !selectedTool.isFree) return;
-    if (isOpened(selectedTool.id)) return;
-    onOpenTool(selectedTool.id);
+
+    // 根据工具 ID 计算模拟结果
+    let result = null;
+    if (selectedTool.id === 'tool_preview') {
+      result = { type: 'preview', data: computePreviewResult() };
+    } else if (selectedTool.id === 'tool_wordcount') {
+      result = { type: 'wordcount', data: computeWordCountResult() };
+    }
+
+    setToolResult(result);
+    if (!isOpened(selectedTool.id)) {
+      onOpenTool(selectedTool.id);
+    }
   };
 
   // ---- 列表视图 ----
@@ -105,13 +140,12 @@ export default function ToolPanel({ openedToolIds, onOpenTool }) {
             <button
               className={`pixel-btn tool-use-btn ${opened ? 'tool-use-btn--done' : ''}`}
               onClick={handleUse}
-              disabled={opened}
             >
-              {opened ? '已使用 (+10 EXP ✓)' : '使用工具'}
+              {opened ? '再次查看结果' : '使用工具'}
             </button>
-            {!opened && (
-              <span className="tool-exp-hint">首次使用获得 +10 EXP</span>
-            )}
+            <span className="tool-exp-hint">
+              {opened ? '经验奖励已领取' : '首次使用获得 +10 EXP'}
+            </span>
           </div>
         ) : (
           <div className="tool-detail__locked">
@@ -120,6 +154,65 @@ export default function ToolPanel({ openedToolIds, onOpenTool }) {
             <span className="tool-locked-hint">
               需要 {selectedTool.goldPrice} 金币 · 暂未开放购买
             </span>
+          </div>
+        )}
+
+        {/* ---- 工具使用结果 ---- */}
+        {toolResult && (
+          <div className="tool-result">
+            {toolResult.type === 'preview' && (
+              <div className="tool-result__preview">
+                <h3 className="tool-result__title">角色状态卡片</h3>
+                <div className="preview-card">
+                  <div className="preview-card__avatar">
+                    <div className="preview-card__sprite" />
+                  </div>
+                  <div className="preview-card__stats">
+                    <span className="preview-card__name">
+                      {toolResult.data.name}
+                    </span>
+                    <span className="preview-card__level">
+                      Lv.{toolResult.data.level}
+                    </span>
+                    <span className="preview-card__exp">
+                      EXP{' '}
+                      {!isFinite(toolResult.data.expToNext)
+                        ? 'MAX'
+                        : `${toolResult.data.exp} / ${toolResult.data.expToNext}`}
+                    </span>
+                    <span className="preview-card__gold">
+                      ◆ {toolResult.data.gold}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {toolResult.type === 'wordcount' && (
+              <div className="tool-result__wordcount">
+                <h3 className="tool-result__title">写作统计</h3>
+                <div className="wordcount-stats">
+                  <div className="wordcount-row">
+                    <span className="wordcount-label">文章数量</span>
+                    <span className="wordcount-value">
+                      {toolResult.data.articleCount} 篇
+                    </span>
+                  </div>
+                  <div className="wordcount-row">
+                    <span className="wordcount-label">总字数</span>
+                    <span className="wordcount-value">
+                      {toolResult.data.totalChars.toLocaleString()} 字
+                    </span>
+                  </div>
+                  <div className="wordcount-row">
+                    <span className="wordcount-label">预计阅读</span>
+                    <span className="wordcount-value">
+                      约 {toolResult.data.readingTimeMin} 分钟
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
