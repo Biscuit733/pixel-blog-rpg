@@ -252,3 +252,9 @@ LEVEL_THRESHOLDS = [0, 100, 250, 500, 900, 1500]
 | 工具 | 用途 |
 |---|---|
 | [tools/pixel-asset-converter.html](tools/pixel-asset-converter.html) | 将 MJ / 即梦生成的大图转成透明 PNG 像素素材，支持去洋红/棋盘格背景、裁切、缩放到 96/64/32 |
+
+## 品牌标志
+
+<img src="docs/brand/biscuit-smile.svg" width="40" height="40" alt="Biscuit Lab 笑脸饼干">
+
+本项目统一使用 Biscuit Lab 的 [C 款「笑脸饼干」](docs/brand/biscuit-smile.svg) 作为品牌标志，保留项目名称。
