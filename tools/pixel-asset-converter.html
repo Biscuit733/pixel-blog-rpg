@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixel Asset Converter</title>
+  <style>
+    :root {
+      --bg: #141626;
+      --panel: #1d2236;
+      --panel-2: #252b43;
+      --border: #596d9e;
+      --text: #eef2ff;
+      --muted: #9aa6c5;
+      --accent: #57e6d9;
+      --warn: #ff4aa2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    }
+
+    main {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: var(--accent);
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 16px;
+      margin-top: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      padding: 16px;
+      box-shadow: inset -3px -3px 0 rgba(0,0,0,.25), inset 3px 3px 0 rgba(255,255,255,.06);
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 10px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    button {
+      cursor: pointer;
+      color: var(--bg);
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    button.secondary {
+      color: var(--text);
+      background: var(--panel-2);
+      border-color: var(--border);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+    }
+
+    .inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .canvas-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 360px;
+      overflow: auto;
+      background:
+        linear-gradient(45deg, #2b3048 25%, transparent 25%),
+        linear-gradient(-45deg, #2b3048 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #2b3048 75%),
+        linear-gradient(-45deg, transparent 75%, #2b3048 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      border: 2px solid rgba(255,255,255,.08);
+      padding: 14px;
+    }
+
+    canvas {
+      image-rendering: pixelated;
+      max-width: 100%;
+      max-height: 560px;
+      background: transparent;
+    }
+
+    .meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      margin-right: 6px;
+      vertical-align: -2px;
+      border: 1px solid rgba(255,255,255,.35);
+      background: var(--warn);
+    }
+
+    @media (max-width: 900px) {
+      .grid,
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pixel Asset Converter</h1>
+    <p>把 MJ / 即梦生成的类像素图转成更适合游戏接入的 PNG：去洋红/棋盘格背景、裁切主体、缩放到 96/64/32、最近邻像素化。</p>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>输入</h2>
+        <div class="field">
+          <label for="file">图片</label>
+          <input id="file" type="file" accept="image/*" />
+        </div>
+
+        <div class="inline">
+          <div class="field">
+            <label for="targetSize">目标尺寸</label>
+            <select id="targetSize">
+              <option value="96">96 x 96 建筑</option>
+              <option value="64">64 x 64 道具</option>
+              <option value="32">32 x 32 Tile</option>
+              <option value="128">128 x 128 预览</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="padding">透明边距</label>
+            <select id="padding">
+              <option value="4">4 px</option>
+              <option value="8" selected>8 px</option>
+              <option value="12">12 px</option>
+              <option value="16">16 px</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bgMode">背景处理</label>
+          <select id="bgMode">
+            <option value="magenta" selected>去除洋红 #ff00ff</option>
+            <option value="checker">去除浅色棋盘格背景</option>
+            <option value="corner">按四角颜色去背景</option>
+            <option value="none">不去背景</option>
+          </select>
+          <div class="hint"><span class="swatch"></span>即梦若不能透明，优先让它输出 #ff00ff 背景。</div>
+        </div>
+
+        <div class="inline">
+          <div class="field">
+            <label for="tolerance">去背景容差</label>
+            <input id="tolerance" type="range" min="0" max="96" value="42" />
+          </div>
+          <div class="field">
+            <label for="scale">预览倍率</label>
+            <select id="scale">
+              <option value="2">2x</option>
+              <option value="4" selected>4x</option>
+              <option value="6">6x</option>
+              <option value="8">8x</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="palette">限色</label>
+          <select id="palette">
+            <option value="0" selected>不限制</option>
+            <option value="16">约 16 色</option>
+            <option value="24">约 24 色</option>
+            <option value="32">约 32 色</option>
+          </select>
+          <div class="hint">简单量化，适合预处理；最终像素修边仍建议用 Aseprite/PS。</div>
+        </div>
+
+        <button id="process" disabled>转换</button>
+        <button id="download" class="secondary" disabled style="margin-top: 10px;">下载 PNG</button>
+      </section>
+
+      <section class="preview-grid">
+        <div class="panel">
+          <h2>原图</h2>
+          <div class="canvas-wrap">
+            <canvas id="sourceCanvas"></canvas>
+          </div>
+          <div id="sourceMeta" class="meta">尚未选择图片</div>
+        </div>
+
+        <div class="panel">
+          <h2>输出</h2>
+          <div class="canvas-wrap">
+            <canvas id="outputCanvas"></canvas>
+          </div>
+          <div id="outputMeta" class="meta">等待转换</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const els = {
+      file: document.getElementById('file'),
+      targetSize: document.getElementById('targetSize'),
+      padding: document.getElementById('padding'),
+      bgMode: document.getElementById('bgMode'),
+      tolerance: document.getElementById('tolerance'),
+      scale: document.getElementById('scale'),
+      palette: document.getElementById('palette'),
+      process: document.getElementById('process'),
+      download: document.getElementById('download'),
+      sourceCanvas: document.getElementById('sourceCanvas'),
+      outputCanvas: document.getElementById('outputCanvas'),
+      sourceMeta: document.getElementById('sourceMeta'),
+      outputMeta: document.getElementById('outputMeta'),
+    };
+
+    let loadedImage = null;
+    let fileBaseName = 'asset';
+
+    const sourceCtx = els.sourceCanvas.getContext('2d', { willReadFrequently: true });
+    const outputCtx = els.outputCanvas.getContext('2d', { willReadFrequently: true });
+
+    function dist(a, b) {
+      return Math.sqrt(
+        (a[0] - b[0]) ** 2 +
+        (a[1] - b[1]) ** 2 +
+        (a[2] - b[2]) ** 2
+      );
+    }
+
+    function isCheckerColor(r, g, b, tol) {
+      const lightA = [255, 255, 255];
+      const lightB = [232, 232, 224];
+      const lightC = [218, 218, 210];
+      return dist([r, g, b], lightA) <= tol ||
+        dist([r, g, b], lightB) <= tol ||
+        dist([r, g, b], lightC) <= tol;
+    }
+
+    function getCornerColors(data, w, h) {
+      const points = [
+        [0, 0],
+        [w - 1, 0],
+        [0, h - 1],
+        [w - 1, h - 1],
+      ];
+      return points.map(([x, y]) => {
+        const i = (y * w + x) * 4;
+        return [data[i], data[i + 1], data[i + 2]];
+      });
+    }
+
+    function removeBackground(imageData, mode, tol) {
+      const { data, width, height } = imageData;
+      const cornerColors = getCornerColors(data, width, height);
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        let transparent = false;
+
+        if (mode === 'magenta') {
+          transparent = Math.abs(r - 255) <= tol && g <= tol && Math.abs(b - 255) <= tol;
+        } else if (mode === 'checker') {
+          transparent = isCheckerColor(r, g, b, tol);
+        } else if (mode === 'corner') {
+          transparent = cornerColors.some((c) => dist([r, g, b], c) <= tol);
+        }
+
+        if (transparent) data[i + 3] = 0;
+      }
+      return imageData;
+    }
+
+    function findBounds(imageData) {
+      const { data, width, height } = imageData;
+      let minX = width;
+      let minY = height;
+      let maxX = -1;
+      let maxY = -1;
+
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const a = data[(y * width + x) * 4 + 3];
+          if (a > 12) {
+            minX = Math.min(minX, x);
+            minY = Math.min(minY, y);
+            maxX = Math.max(maxX, x);
+            maxY = Math.max(maxY, y);
+          }
+        }
+      }
+
+      if (maxX < minX || maxY < minY) return { x: 0, y: 0, w: width, h: height };
+      return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+    }
+
+    function quantize(imageData, levels) {
+      if (!levels) return imageData;
+      const { data } = imageData;
+      const step = Math.max(1, Math.round(256 / Math.cbrt(levels)));
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] === 0) continue;
+        data[i] = Math.min(255, Math.round(data[i] / step) * step);
+        data[i + 1] = Math.min(255, Math.round(data[i + 1] / step) * step);
+        data[i + 2] = Math.min(255, Math.round(data[i + 2] / step) * step);
+      }
+      return imageData;
+    }
+
+    function drawSource(img) {
+      els.sourceCanvas.width = img.naturalWidth;
+      els.sourceCanvas.height = img.naturalHeight;
+      sourceCtx.clearRect(0, 0, els.sourceCanvas.width, els.sourceCanvas.height);
+      sourceCtx.imageSmoothingEnabled = false;
+      sourceCtx.drawImage(img, 0, 0);
+      els.sourceMeta.textContent = `${fileBaseName} | ${img.naturalWidth} x ${img.naturalHeight}`;
+    }
+
+    function processImage() {
+      if (!loadedImage) return;
+
+      const temp = document.createElement('canvas');
+      temp.width = loadedImage.naturalWidth;
+      temp.height = loadedImage.naturalHeight;
+      const tctx = temp.getContext('2d', { willReadFrequently: true });
+      tctx.drawImage(loadedImage, 0, 0);
+
+      const mode = els.bgMode.value;
+      const tol = Number(els.tolerance.value);
+      let imageData = tctx.getImageData(0, 0, temp.width, temp.height);
+      if (mode !== 'none') {
+        imageData = removeBackground(imageData, mode, tol);
+        imageData = quantize(imageData, Number(els.palette.value));
+        tctx.putImageData(imageData, 0, 0);
+      }
+
+      const bounds = findBounds(imageData);
+      const target = Number(els.targetSize.value);
+      const pad = Number(els.padding.value);
+      const contentSize = target - pad * 2;
+      const ratio = Math.min(contentSize / bounds.w, contentSize / bounds.h);
+      const drawW = Math.max(1, Math.round(bounds.w * ratio));
+      const drawH = Math.max(1, Math.round(bounds.h * ratio));
+      const dx = Math.floor((target - drawW) / 2);
+      const dy = Math.floor((target - drawH) / 2);
+
+      const out = document.createElement('canvas');
+      out.width = target;
+      out.height = target;
+      const octx = out.getContext('2d');
+      octx.imageSmoothingEnabled = false;
+      octx.clearRect(0, 0, target, target);
+      octx.drawImage(temp, bounds.x, bounds.y, bounds.w, bounds.h, dx, dy, drawW, drawH);
+
+      els.outputCanvas.width = target;
+      els.outputCanvas.height = target;
+      outputCtx.imageSmoothingEnabled = false;
+      outputCtx.clearRect(0, 0, target, target);
+      outputCtx.drawImage(out, 0, 0);
+      const scale = Number(els.scale.value);
+      els.outputCanvas.style.width = `${target * scale}px`;
+      els.outputCanvas.style.height = `${target * scale}px`;
+
+      els.outputMeta.textContent = `输出 ${target} x ${target} | 裁切 ${bounds.w} x ${bounds.h} | 背景模式 ${mode}`;
+      els.download.disabled = false;
+    }
+
+    els.file.addEventListener('change', () => {
+      const file = els.file.files[0];
+      if (!file) return;
+      fileBaseName = file.name.replace(/\.[^.]+$/, '') || 'asset';
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        loadedImage = img;
+        drawSource(img);
+        els.process.disabled = false;
+        processImage();
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    });
+
+    [
+      els.targetSize,
+      els.padding,
+      els.bgMode,
+      els.tolerance,
+      els.scale,
+      els.palette,
+    ].forEach((el) => el.addEventListener('input', processImage));
+
+    els.process.addEventListener('click', processImage);
+
+    els.download.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = els.outputCanvas.toDataURL('image/png');
+      a.download = `${fileBaseName}_pixel_${els.targetSize.value}.png`;
+      a.click();
+    });
+  </script>
+</body>
+</html>

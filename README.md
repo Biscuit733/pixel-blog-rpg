@@ -103,6 +103,8 @@ pixel-blog-rpg/
 │   │   └── ToolPanel.jsx + .css    # 工具列表 + 详情 + 免费使用
 │   └── styles/
 │       └── pixel.css               # 全局像素 CSS 变量 + 混入 + 字体
+├── tools/
+│   └── pixel-asset-converter.html  # 本地像素素材转换工具
 └── node_modules/
 ```
 
@@ -239,5 +241,14 @@ LEVEL_THRESHOLDS = [0, 100, 250, 500, 900, 1500]
 | [docs/AI工具分工表.md](docs/AI工具分工表.md) | Codex / DSV4 / Gemini / MJ 各自职责 |
 | [docs/AI项目总控流程.md](docs/AI项目总控流程.md) | 多 AI 协作的项目流程定义 |
 | [docs/视觉升级路线.md](docs/视觉升级路线.md) | CSS 网格 → tile map 渐进路线、素材规格、MJ/即梦分工 |
+| [docs/MJ提示词包_第一批视觉探索.md](docs/MJ提示词包_第一批视觉探索.md) | 第一批地图、建筑、主角概念图提示词 |
+| [docs/MJ提示词包_森林拾荒者资产拆分.md](docs/MJ提示词包_森林拾荒者资产拆分.md) | 森林拾荒者方向的建筑、tile、终端机资产提示词 |
+| [docs/明日计划_视觉接入第一版.md](docs/明日计划_视觉接入第一版.md) | 下一步计划：用纯前端接入第一批森林拾荒者视觉素材 |
 | [docs/Claude_DeepSeek_Token限制提示词.md](docs/Claude_DeepSeek_Token限制提示词.md) | Token 控制规则 |
 | [docs/项目计划书模板.md](docs/项目计划书模板.md) | 通用项目计划书模板 |
+
+## 本地工具
+
+| 工具 | 用途 |
+|---|---|
+| [tools/pixel-asset-converter.html](tools/pixel-asset-converter.html) | 将 MJ / 即梦生成的大图转成透明 PNG 像素素材，支持去洋红/棋盘格背景、裁切、缩放到 96/64/32 |

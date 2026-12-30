@@ -1,9 +1,5 @@
 import './StatusBar.css';
 
-/**
- * 顶部状态栏
- * 显示：用户名、等级、经验条、金币
- */
 export default function StatusBar({ player }) {
   const { name, level, exp, expToNext, gold } = player;
   const isMaxLevel = !isFinite(expToNext);

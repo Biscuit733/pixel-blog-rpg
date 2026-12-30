@@ -3,6 +3,7 @@ import StatusBar from './components/StatusBar';
 import GameMap from './components/GameMap';
 import InfoPanel from './components/InfoPanel';
 import { INITIAL_PLAYER, PLAYER_START, gainExp, getExpToNext } from './data/gameData';
+import { buildQuestProgress } from './data/questData';
 import TOOLS from './data/toolData';
 import './App.css';
 
@@ -70,6 +71,16 @@ export default function App() {
     return save?.openedToolIds || [];
   });
 
+  const [discoveredObjectIds, setDiscoveredObjectIds] = useState(() => {
+    const save = loadSave();
+    return save?.discoveredObjectIds || [];
+  });
+
+  const [claimedQuestIds, setClaimedQuestIds] = useState(() => {
+    const save = loadSave();
+    return save?.claimedQuestIds || [];
+  });
+
   const [playerPos, setPlayerPos] = useState(PLAYER_START);
   const [triggeredObject, setTriggeredObject] = useState(null);
 
@@ -77,14 +88,16 @@ export default function App() {
   const readSetRef = useRef(new Set(readArticleIds));
   const likedSetRef = useRef(new Set(likedArticleIds));
   const openedSetRef = useRef(new Set(openedToolIds));
+  const claimedQuestSetRef = useRef(new Set(claimedQuestIds));
 
   // ---- 持久化 + ref 同步（effect 在 render 后重建 Set 对齐 state） ----
   useEffect(() => {
     readSetRef.current = new Set(readArticleIds);
     likedSetRef.current = new Set(likedArticleIds);
     openedSetRef.current = new Set(openedToolIds);
-    writeSave({ player, readArticleIds, likedArticleIds, openedToolIds });
-  }, [player, readArticleIds, likedArticleIds, openedToolIds]);
+    claimedQuestSetRef.current = new Set(claimedQuestIds);
+    writeSave({ player, readArticleIds, likedArticleIds, openedToolIds, discoveredObjectIds, claimedQuestIds });
+  }, [player, readArticleIds, likedArticleIds, openedToolIds, discoveredObjectIds, claimedQuestIds]);
 
   // ---- 角色移动 ----
   const handlePlayerMove = useCallback((pos) => {
@@ -94,6 +107,10 @@ export default function App() {
   // ---- 建筑触发 ----
   const handleEnterObject = useCallback((obj) => {
     setTriggeredObject(obj);
+    if (!obj) return;
+    setDiscoveredObjectIds((prev) =>
+      prev.includes(obj.id) ? prev : [...prev, obj.id]
+    );
   }, []);
 
   // ---- 经验系统 ----
@@ -129,6 +146,31 @@ export default function App() {
     setPlayer((prev) => gainExp(prev, 10));
   }, []);
 
+  const handleClaimQuest = useCallback((questId) => {
+    if (claimedQuestSetRef.current.has(questId)) return;
+
+    const quest = buildQuestProgress({
+      discoveredObjectIds,
+      readArticleIds,
+      openedToolIds,
+      claimedQuestIds,
+    }).find((item) => item.id === questId);
+
+    if (!quest || !quest.done || quest.claimed) return;
+
+    claimedQuestSetRef.current.add(questId);
+    setClaimedQuestIds((prev) =>
+      prev.includes(questId) ? prev : [...prev, questId]
+    );
+    setPlayer((prev) => {
+      const next = gainExp(prev, quest.reward.exp);
+      return {
+        ...next,
+        gold: next.gold + quest.reward.gold,
+      };
+    });
+  }, [claimedQuestIds, discoveredObjectIds, readArticleIds, openedToolIds]);
+
   // ---- 渲染 ----
   return (
     <div className="app">
@@ -136,6 +178,7 @@ export default function App() {
       <main className="app__main">
         <GameMap
           playerPos={playerPos}
+          activeObject={triggeredObject}
           onPlayerMove={handlePlayerMove}
           onEnterObject={handleEnterObject}
         />
@@ -148,6 +191,9 @@ export default function App() {
           onLikeArticle={handleLikeArticle}
           openedToolIds={openedToolIds}
           onOpenTool={handleOpenTool}
+          discoveredObjectIds={discoveredObjectIds}
+          claimedQuestIds={claimedQuestIds}
+          onClaimQuest={handleClaimQuest}
         />
       </main>
     </div>

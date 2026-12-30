@@ -1,10 +1,10 @@
 /* ===== 右侧信息面板 ===== */
 
 .info-panel {
-  width: 280px;
-  min-width: 240px;
-  margin: 8px 8px 8px 0;
-  padding: 20px;
+  width: var(--panel-width);
+  min-width: var(--panel-width);
+  margin: 0;
+  padding: clamp(20px, 1.45vw, 30px);
   background: var(--color-panel);
   overflow-y: auto;
   display: flex;
@@ -14,15 +14,16 @@
 .panel-content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: clamp(16px, 1.1vw, 22px);
 }
 
 .panel-title {
-  font-size: 11px;
+  font-size: calc(15px * var(--ui-scale));
+  font-weight: 900;
   color: var(--color-accent);
   text-align: center;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(87, 230, 217, 0.42);
 }
 
 .panel-hint {
@@ -43,9 +44,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 6px 0;
+  padding: 8px 0;
   border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
-  font-size: 9px;
+  font-size: calc(12px * var(--ui-scale));
 }
 
 .stat-label {
@@ -72,8 +73,8 @@
 }
 
 .avatar-preview {
-  width: 48px;
-  height: 56px;
+  width: 58px;
+  height: 68px;
   background: #f0c040;
   /* 像素小人 */
   box-shadow:
@@ -85,8 +86,189 @@
 }
 
 .avatar-label {
-  font-size: 8px;
+  font-size: calc(11px * var(--ui-scale));
   color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---- 任务清单 ---- */
+.quest-log {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 2px solid var(--color-border);
+}
+
+.quest-log__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-accent);
+  font-size: calc(13px * var(--ui-scale));
+  font-weight: 900;
+}
+
+.quest-log__list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.quest-log__item {
+  padding: 10px;
+  border: 1px solid rgba(87, 230, 217, 0.2);
+  background: rgba(7, 16, 22, 0.42);
+}
+
+.quest-log__item--done {
+  border-color: rgba(87, 230, 217, 0.56);
+  background: rgba(87, 230, 217, 0.07);
+}
+
+.quest-log__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.quest-log__title {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: calc(12px * var(--ui-scale));
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.quest-log__count {
+  color: var(--color-gold);
+  font-size: calc(11px * var(--ui-scale));
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.quest-log__bar {
+  height: 8px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(70, 99, 160, 0.7);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.quest-log__fill {
+  display: block;
+  height: 100%;
+  background: var(--color-exp);
+}
+
+.quest-log__desc {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.44);
+  font-size: calc(11px * var(--ui-scale));
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.quest-log__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quest-log__reward {
+  color: var(--color-gold);
+  font-size: calc(10px * var(--ui-scale));
+  font-weight: 800;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.quest-log__claim {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(87, 230, 217, 0.72);
+  background: rgba(87, 230, 217, 0.14);
+  color: var(--color-accent);
+  font: inherit;
+  font-size: calc(10px * var(--ui-scale));
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.quest-log__claim:hover,
+.quest-log__claim:focus-visible {
+  background: rgba(87, 230, 217, 0.24);
+  outline: none;
+}
+
+.quest-log__status {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.36);
+  font-size: calc(10px * var(--ui-scale));
+  font-weight: 800;
+}
+
+.quest-log__status--claimed {
+  color: var(--color-exp);
+}
+
+/* ---- 探索日志 ---- */
+.discovery-log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 2px solid var(--color-border);
+}
+
+.discovery-log__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-accent);
+  font-size: calc(13px * var(--ui-scale));
+  font-weight: 900;
+}
+
+.discovery-log__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.discovery-log__item {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.36);
+  font-size: calc(11px * var(--ui-scale));
+}
+
+.discovery-log__item--done {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.discovery-log__item--done .discovery-log__marker {
+  color: var(--color-exp);
+}
+
+.discovery-log__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discovery-log__kind {
+  color: rgba(255, 255, 255, 0.32);
+  font-size: calc(10px * var(--ui-scale));
 }
 
 /* ---- 占位提示 ---- */

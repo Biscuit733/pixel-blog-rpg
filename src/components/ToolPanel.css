@@ -5,7 +5,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .tool-card {
@@ -23,7 +23,7 @@
   flex-direction: column;
   gap: 6px;
   width: 100%;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: none;
   background: none;
   color: var(--color-text);
@@ -39,7 +39,8 @@
 }
 
 .tool-card__name {
-  font-size: 9px;
+  font-size: calc(13px * var(--ui-scale));
+  font-weight: 900;
   color: var(--color-accent);
 }
 
@@ -49,7 +50,7 @@
 }
 
 .tool-card__badge {
-  font-size: 7px;
+  font-size: calc(10px * var(--ui-scale));
   padding: 2px 6px;
   border: 1px solid;
 }
@@ -65,13 +66,13 @@
 }
 
 .tool-card__desc {
-  font-size: 7px;
+  font-size: calc(11px * var(--ui-scale));
   color: rgba(255, 255, 255, 0.5);
   line-height: 1.6;
 }
 
 .tool-card__type {
-  font-size: 6px;
+  font-size: calc(10px * var(--ui-scale));
   color: rgba(255, 255, 255, 0.25);
 }
 
@@ -79,7 +80,7 @@
 
 .tool-back-btn {
   align-self: flex-start;
-  font-size: 8px;
+  font-size: calc(11px * var(--ui-scale));
   padding: 6px 10px;
 }
 
@@ -98,12 +99,12 @@
 }
 
 .tool-detail__label {
-  font-size: 8px;
+  font-size: calc(11px * var(--ui-scale));
   color: rgba(255, 255, 255, 0.4);
 }
 
 .tool-detail__value {
-  font-size: 8px;
+  font-size: calc(11px * var(--ui-scale));
 }
 
 .tool-detail__value--free {
@@ -115,7 +116,7 @@
 }
 
 .tool-detail__desc {
-  font-size: 8px;
+  font-size: calc(12px * var(--ui-scale));
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.6);
   padding: 8px 0;
@@ -133,7 +134,7 @@
 }
 
 .tool-use-btn {
-  font-size: 9px;
+  font-size: calc(12px * var(--ui-scale));
   width: 100%;
 }
 
@@ -144,7 +145,7 @@
 }
 
 .tool-exp-hint {
-  font-size: 7px;
+  font-size: calc(11px * var(--ui-scale));
   color: var(--color-exp);
 }
 
@@ -166,12 +167,12 @@
 }
 
 .tool-locked-text {
-  font-size: 9px;
+  font-size: calc(12px * var(--ui-scale));
   color: var(--color-gold);
 }
 
 .tool-locked-hint {
-  font-size: 7px;
+  font-size: calc(11px * var(--ui-scale));
   color: rgba(255, 255, 255, 0.35);
   text-align: center;
   line-height: 1.6;
@@ -185,7 +186,7 @@
 }
 
 .tool-result__title {
-  font-size: 8px;
+  font-size: calc(12px * var(--ui-scale));
   color: var(--color-accent);
   text-align: center;
   margin-bottom: 10px;
@@ -220,22 +221,22 @@
 }
 
 .preview-card__name {
-  font-size: 9px;
+  font-size: calc(12px * var(--ui-scale));
   color: var(--color-accent);
 }
 
 .preview-card__level {
-  font-size: 7px;
+  font-size: calc(11px * var(--ui-scale));
   color: var(--color-highlight);
 }
 
 .preview-card__exp {
-  font-size: 7px;
+  font-size: calc(11px * var(--ui-scale));
   color: var(--color-exp);
 }
 
 .preview-card__gold {
-  font-size: 7px;
+  font-size: calc(11px * var(--ui-scale));
   color: var(--color-gold);
 }
 
@@ -257,12 +258,12 @@
 }
 
 .wordcount-label {
-  font-size: 8px;
+  font-size: calc(11px * var(--ui-scale));
   color: rgba(255, 255, 255, 0.4);
 }
 
 .wordcount-value {
-  font-size: 8px;
+  font-size: calc(11px * var(--ui-scale));
   color: var(--color-text);
 }
 
