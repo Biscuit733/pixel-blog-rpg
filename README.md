@@ -238,3 +238,9 @@ LEVEL_THRESHOLDS = [0, 100, 250, 500, 900, 1500]
 | [docs/AI项目总控流程.md](docs/AI项目总控流程.md) | 多 AI 协作的项目流程定义 |
 | [docs/Claude_DeepSeek_Token限制提示词.md](docs/Claude_DeepSeek_Token限制提示词.md) | Token 控制规则 |
 | [docs/项目计划书模板.md](docs/项目计划书模板.md) | 通用项目计划书模板 |
+
+## 品牌标志
+
+<img src="docs/brand/biscuit-smile.svg" width="40" height="40" alt="Biscuit Lab 笑脸饼干">
+
+本项目统一使用 Biscuit Lab 的 [C 款「笑脸饼干」](docs/brand/biscuit-smile.svg) 作为品牌标志，保留项目名称。
